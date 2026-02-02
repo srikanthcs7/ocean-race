@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ocean Storm Racing - High Speed Water Combat</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- HUD -->
+      <div id="hud" class="hidden">
+        <div id="speedometer">
+          <div class="speed-value">0</div>
+          <div class="speed-label">KNOTS</div>
+        </div>
+
+        <div id="race-info">
+          <div class="position">
+            <span class="current-pos">1</span>
+            <span class="total-pos">/4</span>
+          </div>
+          <div class="lap-info">
+            LAP <span class="current-lap">1</span><span class="total-laps">/3</span>
+          </div>
+        </div>
+
+        <div id="timer">
+          <div class="lap-time">00:00.000</div>
+          <div class="best-time">BEST: --:--.---</div>
+        </div>
+
+        <div id="boost-bar">
+          <div class="boost-fill"></div>
+          <div class="boost-label">NITRO</div>
+        </div>
+      </div>
+
+      <!-- Minimap -->
+      <div id="minimap" class="hidden">
+        <canvas id="minimap-canvas" width="200" height="200"></canvas>
+      </div>
+
+      <!-- Start Screen -->
+      <div id="start-screen">
+        <div class="title-container">
+          <h1 class="game-title">OCEAN STORM</h1>
+          <h2 class="game-subtitle">HIGH SPEED WATER RACING</h2>
+        </div>
+
+        <div class="menu-container">
+          <div class="boat-select">
+            <h3>SELECT YOUR VESSEL</h3>
+            <div class="boat-options">
+              <div class="boat-option selected" data-boat="speedboat">
+                <div class="boat-preview"></div>
+                <div class="boat-name">THUNDER BOLT</div>
+                <div class="boat-stats">
+                  <div class="stat"><span>SPEED</span><div class="stat-bar"><div style="width: 90%"></div></div></div>
+                  <div class="stat"><span>HANDLING</span><div class="stat-bar"><div style="width: 70%"></div></div></div>
+                  <div class="stat"><span>BOOST</span><div class="stat-bar"><div style="width: 85%"></div></div></div>
+                </div>
+              </div>
+              <div class="boat-option" data-boat="hydrofoil">
+                <div class="boat-preview"></div>
+                <div class="boat-name">WAVE RIDER</div>
+                <div class="boat-stats">
+                  <div class="stat"><span>SPEED</span><div class="stat-bar"><div style="width: 75%"></div></div></div>
+                  <div class="stat"><span>HANDLING</span><div class="stat-bar"><div style="width: 95%"></div></div></div>
+                  <div class="stat"><span>BOOST</span><div class="stat-bar"><div style="width: 70%"></div></div></div>
+                </div>
+              </div>
+              <div class="boat-option" data-boat="racing">
+                <div class="boat-preview"></div>
+                <div class="boat-name">SEA PHANTOM</div>
+                <div class="boat-stats">
+                  <div class="stat"><span>SPEED</span><div class="stat-bar"><div style="width: 80%"></div></div></div>
+                  <div class="stat"><span>HANDLING</span><div class="stat-bar"><div style="width: 80%"></div></div></div>
+                  <div class="stat"><span>BOOST</span><div class="stat-bar"><div style="width: 90%"></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button id="start-btn" class="glow-button">
+            <span>START RACE</span>
+          </button>
+
+          <div class="controls-info">
+            <p><strong>CONTROLS:</strong> W/↑ Accelerate | S/↓ Brake | A/↑ D/→ Steer | SPACE Boost | R Reset</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Countdown -->
+      <div id="countdown" class="hidden">
+        <div class="countdown-number">3</div>
+      </div>
+
+      <!-- Race Complete -->
+      <div id="race-complete" class="hidden">
+        <h1>RACE COMPLETE!</h1>
+        <div class="results">
+          <div class="final-position">1ST PLACE</div>
+          <div class="final-time">Total Time: 00:00.000</div>
+          <div class="best-lap">Best Lap: 00:00.000</div>
+        </div>
+        <button id="restart-btn" class="glow-button">RACE AGAIN</button>
+        <button id="menu-btn" class="glow-button secondary">MAIN MENU</button>
+      </div>
+
+      <!-- Audio toggle -->
+      <button id="audio-toggle" title="Toggle Audio">🔊</button>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
